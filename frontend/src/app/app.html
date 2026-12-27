@@ -1,0 +1,36 @@
+<header>
+  <div>
+    <h1>
+      AlibiAi
+    </h1>
+    <p> Case 01: Mr. Rao, found dead in his study at 9 PM </p>
+  </div>
+  <button class="primary">Make accusation</button>
+</header>
+
+<main>
+  <nav>
+    <h2>Suspect</h2>
+    <button class="suspect active">Arjun<small>Nephew</small></button>
+    <button class="suspect">Meera<small>Business partner</small></button>
+    <button class="suspect">Ravi<small>Cook</small></button>
+  </nav>
+
+  <section class="chat">
+    <h2>Questioning Arjun</h2>
+    @for (m of messages(); track $index) {
+      <p class="msg" [class.you]="m.mine">{{m.text}}</p>
+    }
+    <p class="msg">At the movies. Ask anyone.</p>
+    <div class="ask">
+      <input [(ngModel)]="draft" (keyup.enter)="send()"
+        placeholder="Ask Arjun a question" aria-label="Your question">
+      <button class="primary" (click)="send()">Send</button>
+    </div>
+  </section>
+
+  <aside>
+    <h2>Evidence</h2>
+    <div class="card">Restaurant bill<small>Arjun, 8:45 PM</small></div>
+  </aside>
+</main>
